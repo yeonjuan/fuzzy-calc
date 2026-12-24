@@ -2,6 +2,7 @@ import { useState, useEffect, useTransition } from "react";
 import { Sun, Moon, Share2, Check } from "lucide-react";
 import { SearchInput } from "./components/SearchInput";
 import { ResultList } from "./components/ResultList";
+import { FeatureList } from "./components/FeatureList";
 import { calculate, calculateFile } from "./core/engine";
 import { useTheme } from "./hooks/useTheme";
 import { useDebounce } from "./hooks/useDebounce";
@@ -57,9 +58,9 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen max-w-3xl mx-auto px-5 py-10 flex flex-col gap-6">
-      <header className="mb-2 flex items-start justify-between">
-        <div>
+    <div className="min-h-screen max-w-3xl mx-auto px-4 py-6 sm:px-5 sm:py-10 flex flex-col gap-6">
+      <header className="mb-2 flex items-start justify-between gap-2">
+        <div className="min-w-0">
           <h1 className="text-2xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100">
             <span className="text-indigo-500 dark:text-indigo-400">fuzzy calc</span>
           </h1>
@@ -77,7 +78,7 @@ export default function App() {
             </a>
           </p>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 shrink-0">
           <button
             onClick={handleShare}
             title="Copy shareable link"
@@ -106,11 +107,12 @@ export default function App() {
         </div>
       </header>
       <SearchInput value={input} onChange={setInput} onFileChange={handleFileChange} />
+      {input.trim().length === 0 && <FeatureList onSelectExample={setInput} />}
       <ResultList
-        results={[...fileResults, ...results]}
+        results={[...fileResults, ...(input.trim() ? results : [])]}
         loading={input.trim().length > 0 && (input !== debouncedInput || isPending)}
       />
-      <footer className="mt-auto pt-8 text-center text-xs text-zinc-400 dark:text-zinc-600 flex items-center justify-center gap-4">
+      <footer className="mt-auto pt-8 text-center text-xs text-zinc-400 dark:text-zinc-600 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
         <span>
           Want more features?{" "}
           <a

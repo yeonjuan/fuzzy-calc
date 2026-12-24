@@ -7,7 +7,9 @@ const svgPlugin: Plugin = {
   name: "SVG",
   meta: {
     description: "Render SVG markup as a preview",
-    examples: ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">...</svg>'],
+    examples: [
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="55" font-size="16" text-anchor="middle">fuzzy calc</text></svg>',
+    ],
     output: "SVG Preview",
   },
   detect: (input) => SVG_RE.test(input),

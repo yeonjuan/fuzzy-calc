@@ -9,7 +9,7 @@ export default function PrivacyPolicy() {
   const { theme, toggle } = useTheme();
 
   return (
-    <div className="min-h-screen max-w-3xl mx-auto px-5 py-10 flex flex-col gap-6">
+    <div className="min-h-screen max-w-3xl mx-auto px-4 py-6 sm:px-5 sm:py-10 flex flex-col gap-6">
       <header className="flex items-center justify-between">
         <a
           href={BASE}

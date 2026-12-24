@@ -110,7 +110,7 @@ function ColorValue({ value }: { value: string }) {
 function SvgValue({ value }: { value: string }) {
   return (
     <div
-      className="rounded overflow-hidden w-50 h-50"
+      className="rounded overflow-hidden w-50 h-50 max-w-full"
       style={{
         backgroundImage:
           "linear-gradient(45deg, #ccc 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ccc 75%), linear-gradient(-45deg, transparent 75%, #ccc 75%)",
@@ -159,7 +159,7 @@ export function ResultCard({ item }: Props) {
       <button
         onClick={handleCopy}
         title="Copy"
-        className="absolute top-3 right-3 p-1 rounded text-zinc-400 hover:text-zinc-700 opacity-0 group-hover:opacity-100 transition-all cursor-pointer dark:text-zinc-600 dark:hover:text-zinc-300"
+        className="absolute top-2 right-2 p-1.5 rounded text-zinc-400 hover:text-zinc-700 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 transition-all cursor-pointer dark:text-zinc-600 dark:hover:text-zinc-300"
       >
         <Icon
           size={14}

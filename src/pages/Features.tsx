@@ -110,7 +110,7 @@ export default function Features() {
   const { theme, toggle } = useTheme();
 
   return (
-    <div className="min-h-screen max-w-3xl mx-auto px-5 py-10 flex flex-col gap-6">
+    <div className="min-h-screen max-w-3xl mx-auto px-4 py-6 sm:px-5 sm:py-10 flex flex-col gap-6">
       <header className="flex items-center justify-between">
         <a
           href={BASE}
@@ -155,7 +155,7 @@ export default function Features() {
                         <a
                           key={ex}
                           href={`${BASE}?q=${encodeURIComponent(ex)}`}
-                          className="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 px-2 py-1 rounded hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
+                          className="font-mono text-xs break-all bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 px-2 py-1 rounded hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
                         >
                           {ex}
                         </a>

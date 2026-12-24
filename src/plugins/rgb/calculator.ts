@@ -1,14 +1,13 @@
 import { rgbToHex, rgbToHsl } from "@library/color";
 import type { ResultItem } from "../../core/types";
+import { parseAlpha, parseChannel, parseCssColorArgs } from "../shared/css-color-args";
 
 export function compute(input: string): ResultItem[] {
-  const match = input.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+))?\s*\)/i);
-  if (!match) return [];
+  const parsed = parseCssColorArgs(input);
+  if (!parsed) return [];
 
-  const r = parseInt(match[1]);
-  const g = parseInt(match[2]);
-  const b = parseInt(match[3]);
-  const a = match[4] !== undefined ? parseFloat(match[4]) : undefined;
+  const [r, g, b] = parsed.channels.map((c) => Math.round(parseChannel(c, 255)));
+  const a = parseAlpha(parsed.alpha);
 
   const rgb = a !== undefined ? { r, g, b, a } : { r, g, b };
   const { h, s, l } = rgbToHsl(rgb);

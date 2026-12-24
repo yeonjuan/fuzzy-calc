@@ -66,6 +66,28 @@ describe("rgb calculator", () => {
     });
   });
 
+  describe("modern syntax", () => {
+    it("space-separated", () => {
+      expect(compute("rgb(255 0 0)").find((r) => r.label === "HEX")?.value).toBe("#FF0000");
+    });
+
+    it("slash alpha as percentage", () => {
+      expect(compute("rgb(255 0 0 / 50%)").find((r) => r.label === "HEX")?.value).toBe("#FF000080");
+    });
+
+    it("percentage channels", () => {
+      expect(compute("rgb(100% 0% 50%)").find((r) => r.label === "HEX")?.value).toBe("#FF0080");
+    });
+
+    it("none keyword → 0", () => {
+      expect(compute("rgb(none 255 none)").find((r) => r.label === "HEX")?.value).toBe("#00FF00");
+    });
+
+    it("out-of-range values are clamped", () => {
+      expect(compute("rgb(300, -10, 0)").find((r) => r.label === "HEX")?.value).toBe("#FF0000");
+    });
+  });
+
   describe("invalid input", () => {
     it("returns empty array", () => {
       expect(compute("not-a-color")).toHaveLength(0);
